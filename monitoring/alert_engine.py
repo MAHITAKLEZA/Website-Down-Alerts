@@ -26,6 +26,7 @@ from pathlib import Path
 
 from . import db
 from .change_detection import Change
+from .sites import load_sites
 from .notifiers import _short_reason, get_notifier
 
 # Remembers which down sites the last Teams digest card covered, so an
@@ -119,7 +120,10 @@ async def send_outage_digest(conn) -> None:
         print(f"[TEAMS] notifications start {NOTIFY_START.isoformat()} -- nothing sent yet")
         return
 
-    outages = db.get_open_outages(conn)
+    # Only sites still listed in urls.txt; sites removed from it may have an
+    # outage left open in the database.
+    watched = {site.name for site in load_sites()}
+    outages = [r for r in db.get_open_outages(conn) if r["name"] in watched]
     issues = {r["name"]: _issue_key(r["message"]) for r in outages}
     # Recovered sites drop out of the state, so a later outage counts as new.
     state = {n: v for n, v in _load_digest_state().items() if n in issues}

@@ -15,75 +15,29 @@
 # monitors while the site works fine for people). Don't use it on sites like
 # Right at Home / Assured Home Nursing that always 403 the monitor.
 #
-# Kleza
-https://kleza.io
-# Interim Healthcare
-https://www.interimhealthcare.com
-# Right at Home
-https://www.rightathome.net
-# Home Instead
-https://www.homeinstead.com
 # Assured Home Nursing
 https://myassuredhomenursing.com
-# Dhiti Logic
-https://www.dhitilogic.com
-# LIAFI
-https://liafi.org
+# Kleza
+https://kleza.io
 # Stadium Pharmacy
-https://stadiumrx.com
-# Kidneyfy
-https://kidneyfy.com
-# Care Health
-https://carehealth.ai
-# Incredible Tots
-https://incredibletots.com
-# Jiomed Family Care
-https://jiomedfamilycare.com
-# Eesha Hospitals
-https://eeshahospitals.com
+https://www.stadiumrx.com
+# Interim Fairfield
+https://interimhc.com
 # BMR Law Offices
 https://bmrlawoffices.com  # 403=down
-# Tarish Financial
-https://www.tarishfinancial.com
-# Ojas Infinity
-https://ojasinfinity.com
-# Endless Tunes
-https://www.endlesstunes.com
-# Congruent Remedies
-https://congruentremedies.com
-# Finoplus
-https://finoplus.in
-# Cinfosys
-https://cinfosysweb.com
-# Ingenious Inno
-https://ingeniousinno.com
-# Profundity Journals
-https://profundityjournals.com
-# Alphatek IT Solutions
-https://alphatekitsolutions.com
-# Techton Global
-https://techtonglobal.com
-# Ankrotech
-https://www.ankrotech.com
-# Before You Solutions
-https://beforeyousolutions.com
-# Tech Total
-https://techtotal.in
-# Skill Elevate IT
-https://skillelevateit.com
-# Rahul Hospital
-https://rahulhospital.in
-# Mindful Parenting Hub
-https://mindfulparentinghub.in
-# Amruth Sankalp Clinic
-https://amruthasankalpwellness.com
-# Sanstark
-https://sanstark.ai
-# SVS Agencies
-https://svsagencies.com
-# Riva Mental Health
-https://rivamh.com
-# Accounts Sage
-https://accountsage.in
 # Leadmark Property
 https://leadmarkproperty.com
+# Ojas Infinity
+https://ojasinfinity.com
+# Finoplus
+https://finoplus.in
+# LIAFI
+https://liafi1964.org
+# SVS Agencies
+https://svsagencies.com
+# Alphatek IT Solutions
+https://alphatekitsolutions.com
+# Eesha Hospitals
+https://www.eeshahospitals.com
+# Riva Mental Health
+https://rivamh.com
