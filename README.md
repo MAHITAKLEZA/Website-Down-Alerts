@@ -10,9 +10,9 @@ A site is flagged **DOWN** when:
   signature (e.g. "503 Service Unavailable", "database error")
 - the page loads with 200 but the content is suspiciously empty
 - **the site is overloaded** — HTTP 429/502/503/504, an error page saying so
-  ("too many requests", "server is busy", …), or a page that loads but takes
-  ≥ `SLOW_RESPONSE_MS` (default 15000). These are what a section under more
-  traffic than it can handle looks like.
+  ("too many requests", "server is busy", …). These are what a section under
+  more traffic than it can handle looks like. A slow page that still loads is
+  not flagged unless you set `SLOW_RESPONSE_MS` (off by default).
 
 ## Setup
 
@@ -187,7 +187,7 @@ opened, and `website_monitor.py --interval N` polls every N seconds if you run i
 Alert behaviour (console + `alerts.log`):
 
 - a site alerts **as soon as one check returns DOWN** — including "overloaded"
-  (429/503/slow). `DOWN_CONFIRM_CHECKS=2` requires two DOWN checks in a row.
+  (429/503). `DOWN_CONFIRM_CHECKS=2` requires two DOWN checks in a row.
 - while it stays down the alert repeats every `DOWN_REALERT_SECONDS` (default
   3600; `0` = alert once).
 - a recovery notice follows when the site comes back UP.

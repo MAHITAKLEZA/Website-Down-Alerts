@@ -7,9 +7,9 @@ failures, DNS failures, timeouts, 4xx/5xx status codes, or a 200-status
 page whose body is an error/maintenance page or is suspiciously empty.
 
 "Overloaded" counts as down too: HTTP 429/502/503/504, an error page that
-says so ("too many requests", "server is busy", ...), or a page that does
-load but takes >= SLOW_RESPONSE_MS (default 15000) -- the signatures of a
-section getting more traffic than it can serve.
+says so ("too many requests", "server is busy", ...) -- the signatures of a
+section getting more traffic than it can serve. A page that loads slowly is
+not down unless SLOW_RESPONSE_MS is set (off by default).
 
 Usage:
     python website_monitor.py https://example.com https://another.com
@@ -73,11 +73,10 @@ ERROR_SIGNATURES = [
 
 MIN_CONTENT_LENGTH = 50  # markdown chars; below this a "success" page is suspect
 
-# A page that loads but takes at least this long is treated as DOWN: for a
-# real visitor a section this slow is effectively unusable, and it's the
-# classic signature of a site buckling under more traffic than it can serve.
-# Override with the SLOW_RESPONSE_MS env var; set it to 0 to disable.
-DEFAULT_SLOW_RESPONSE_MS = 15000
+# A slow page that still loads is not reported as down (0 = rule off).
+# Set the SLOW_RESPONSE_MS env var to a number of milliseconds to treat pages
+# at least that slow as DOWN.
+DEFAULT_SLOW_RESPONSE_MS = 0
 
 # HTTP statuses that mean "the server is up but can't serve this request right
 # now" -- almost always load/capacity related. Treated as DOWN (with the
