@@ -167,6 +167,12 @@ async def check_url_full(crawler: AsyncWebCrawler, url: str, timeout_ms: int, fo
         # JS-rendered SPA looks like over a plain HTTP fetch (no browser, no
         # JS execution here). Can't tell a real block from a healthy SPA
         # shell without rendering it, so this is uncertain, not confirmed down.
+        # Same rule as the exception path above: Crawl4AI often reports a
+        # timeout as a failed result ("Request timed out: Connection timeout
+        # to host ...") instead of raising, and that must not count as DOWN.
+        if status_code == 0 and ("timeout" in reason.lower() or "timed out" in reason.lower()):
+            return WebsiteStatus(url, "UNCERTAIN", 0, reason, elapsed_ms, checked_at), result
+
         if "anti-bot" in reason.lower() or "structural:" in reason.lower():
             reason += " (page may just be a JS-rendered app; this checker does not run a browser)"
             return WebsiteStatus(url, "UNCERTAIN", status_code, reason, elapsed_ms, checked_at), result
